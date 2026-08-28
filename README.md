@@ -1,4 +1,7 @@
-[🎥 Vídeo da apresentação](SUBSTITUIR_PELO_LINK_DO_VIDEO)
+[🎥 Vídeo da apresentação](https://drive.google.com/file/d/1HETi5PHd6nenkj8vUlX-6QdXONIyS4dv/view?usp=sharing)
+
+[📊 Dashboard interativo (`dashboard/index.html`)](dashboard/index.html) — baixe o arquivo e abra
+no navegador (o GitHub não renderiza HTML no preview).
 
 # Análise de investimento short stay — Itapema (SC)
 
