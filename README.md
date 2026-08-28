@@ -1,7 +1,7 @@
 [🎥 Vídeo da apresentação](https://drive.google.com/file/d/1HETi5PHd6nenkj8vUlX-6QdXONIyS4dv/view?usp=sharing)
 
-[📊 Dashboard interativo (`dashboard/index.html`)](dashboard/index.html) — baixe o arquivo e abra
-no navegador (o GitHub não renderiza HTML no preview).
+[📊 Dashboard interativo](https://anaevianna.github.io/jt2026-ana-magalhaes/dashboard/index.html)
+(via GitHub Pages) — ou abra `dashboard/index.html` do repositório localmente no navegador.
 
 # Análise de investimento short stay — Itapema (SC)
 
