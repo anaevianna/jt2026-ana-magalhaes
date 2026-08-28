@@ -1,0 +1,84 @@
+https://seazone-tech.github.io/jovens-talentos-2026-hackathon-data/
+aqui temos o desafio
+
+Fetched: Desafio — Hackathon Jovens Talentos AI Builder 2026 | Seazone
+
+Entendi o desafio! É o Hackathon Jovens Talentos AI Builder 2026 da Seazone. Vou resumir:
+
+Missão: Analisar dados do mercado imobiliário de Itapema (SC) (Airbnb + VivaReal) e entregar uma recomendação de investimento respondendo 4 perguntas-chave — incluindo tomar posição sobre a tese interna de que "apartamentos compactos (studio/1 quarto) no Centro" seriam a melhor aposta.
+
+Dados disponíveis (5 arquivos CSV):
+
+Details_Itapema.csv — anúncios Airbnb (quartos, tipo, reviews)
+Hosts_ids_Itapema.csv — dados dos anfitriões
+Mesh_Ids_Data_Itapema.csv — geolocalização e bairros
+Price_AV_Itapema.csv — preços por data
+VivaReal_Itapema.csv — anúncios de venda
+
+Entregáveis: repositório GitHub + vídeo de 3 min + pasta ai-log/ com conversas com IA exportadas.
+
+Avaliação: 45% raciocínio/análise, 30% uso de IA, 25% comunicação.
+
+Como você quer começar? Posso ajudar a:
+
+Baixar e explorar os dados — entender a estrutura de cada CSV
+Montar o plano de análise — definir critérios e abordagem antes de mergulhar nos números
+Ir direto para a análise completa — exploração + modelagem + recomendação final
+
+O que prefere?
+
+Eu vou fazer o desafio pelo Claude Code. 
+Antes de começar a parte de código eu quero planejar a análise, Definir o objetivo, escolher as métricas e critérios, identificar e limpar as fontes, ai sim fazer a análise e desenvolvimento da solução, revisar e testar e gerar a solução final. O que é melhor? Fazer esse processo inteiramente no Code ou fazer a parte de planejamento aqui no chat e levar para o code a condução de análise e desenvolvimento?
+
+Pensou por 2s
+
+Boa pergunta — e a resposta é clara: planejar aqui, executar no Code.
+
+Tem algumas razões práticas pra isso:
+
+O Claude Code é excelente para execução, mas o formato de terminal não é ideal para ir e voltar em decisões conceituais. Aqui no chat você consegue iterar rápido sobre critérios, mudar de ideia, pedir contrapontos — tudo de forma mais fluida. No Code, cada ida e volta consome contexto e o foco tende a escorregar para o "como codar" antes de você ter fechado o "o que analisar".
+
+Outra vantagem: quando você chegar no Code com um plano bem definido, o prompt inicial já vai ser cirúrgico. Em vez de "analise esses dados", você vai mandar algo como "carregue esses 5 CSVs, calcule receita estimada anual por tipologia/bairro usando X critério, cruze com preço de compra do VivaReal para gerar yield, e produza os gráficos A, B, C." Isso muda completamente a qualidade do output.
+
+E tem o bônus da avaliação: a banca quer ver seu ai-log mostrando iteração e senso crítico. Um planejamento estruturado aqui, seguido de execução objetiva no Code, mostra exatamente isso — que você pensou antes de agir.
+
+Então vamos começar a fase de planejamento? Sugiro atacarmos nessa ordem:
+
+Definir a pergunta central e os critérios de "melhor investimento" — o que significa "melhor" pra essa análise
+Mapear o que cada CSV pode nos dar — e como conectá-los
+Desenhar as métricas e análises específicas — o que calcular e como
+Montar o prompt/plano estruturado pra levar pro Code
+
+Quer começar pelo ponto 1?
+
+Pensou por 6s
+
+Gosto da ideia dos cards com link direto — torna a recomendação concreta, não só teórica. Mas tenho dois pontos:
+
+Primeiro, a conta não fecha. Você disse 6 cards mas listou 4 grupos de 2, que dá 8. Quer cortar pra 6, ou são 8 mesmo?
+
+Segundo, e mais importante: você está predefinindo quais perfis são "melhor retorno" e quais são "alternativa" antes de rodar a análise. Centro/apt 2q e Meia Praia/studio 1q podem não ser os de melhor retorno — talvez Morretes/2q supere os dois. Se o dashboard mostra "indicação de compra" com perfis fixos, mas o ranking de payback da análise aponta outra coisa, fica contraditório.
+
+A sugestão: define a estrutura (cards com link, preço, descrição), mas deixa os perfis serem preenchidos pelo resultado da análise. Algo como:
+
+Melhor estimativa de retorno:
+
+2 melhores do perfil #1 no ranking de payback
+2 melhores do perfil #2 no ranking
+
+Alternativas:
+
+2 melhores do perfil #3
+2 melhores do perfil #4
+
+Aí quando a análise rodar, os perfis entram com base nos dados. Se der Centro/apt 2q no topo, ótimo. Se não, a recomendação é coerente com o resto do relatório.
+
+O que acha?
+
+eu escrevi errado mesmo, são 8. Eu já rodei as análises e esses são os melhores, mas eu concordo que fica melhor deixar vinculado ao resultado. Os 2 sugestoes de compra de cada um entre as 2 melhores tipologias do resultados confiáveis e 2 sugestoes de compra entre os 3º e 4º  entre as melhores tipologias entre os resultados confiáveis. Eu quero que você me ajude a montar o texto que eu vou usar para mandar isso no code
+
+Criou um arquivo, leu um arquivo
+
+Aí está. O texto vincula a seleção diretamente ao ranking de payback das células confiáveis, sem predefinir quais perfis são. O Code vai puxar do resultado da análise.
+
+Um ponto pra verificar quando rodar: confere se a base do VivaReal tem um campo com URL do anúncio. Se não tiver, talvez tenha um ID que permita montar o link. Sem link, o card perde a parte mais valiosa — o avaliador poder clicar e ver o imóvel real.

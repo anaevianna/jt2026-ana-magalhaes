@@ -1,0 +1,107 @@
+/
+
+Nessa conversa vou trazer as minhas duvidas técnicas sobre o Vs Code, Claude Code e Github, ou outros que possam surgir no caminho!
+
+Pensou por 1s
+
+Perfeito! Pode mandar suas dúvidas sobre VS Code, Claude Code, GitHub e o que mais aparecer no caminho. Estou pronto para ajudar.
+
+Montei o plano para realização da análise, agora eu preciso decidir algumas coisas. 
+
+Como eu passo esse plano para o Claude Code - coloco algo no /Init? Entro no modo plan e mando?
+Como eu libero o acesso pro Claude Code acessar o repositório do github que tem a base de dados?
+Pensou por 2s
+
+Ótimas perguntas! Vou consultar a documentação atualizada do Claude Code para te dar as respostas mais precisas.
+
+Pesquisou na web, visualizou um arquivo
+
+Ótimo, achei o que precisava. Vou te responder as duas:
+
+1. Como passar o plano para o Claude Code
+
+Você tem duas boas opções, e elas se complementam:
+
+CLAUDE.md (via /init ou manual) — é o lugar para regras permanentes do projeto: convenções, arquitetura, restrições, caminhos importantes. O CLAUDE.md vira parte do system prompt do Claude Code, então toda conversa já começa com esse contexto carregado, sem precisar repetir informações básicas do projeto. Se o projeto é novo, /init analisa o codebase e gera um CLAUDE.md inicial que você vai refinando com o tempo. 
+Claude
+
+Plan Mode (via /plan ou Shift+Tab duas vezes) — é o lugar para o seu plano de execução específico. No Plan Mode, o Claude analisa o codebase, monta um plano passo a passo e espera sua aprovação antes de escrever qualquer código. Ele cria um arquivo plan.md estruturado com divisão de tarefas, dependências e ordem de execução. 
+Vibe Coding Academy
+ClaudeLog
+
+Na prática, o melhor fluxo seria:
+
+Coloque no CLAUDE.md as regras e contexto do projeto (o que não muda entre tarefas). Depois, entre no Plan Mode e cole seu plano de análise como prompt — algo como "Aqui está o plano de análise que quero executar: [plano]. Analise o codebase e proponha um plano de implementação." O Claude vai explorar os arquivos, refinar o plano e te pedir aprovação antes de executar. Você pode até editar o plano com Ctrl+G antes de aprovar. 
+The-Prompt-Shelf
+
+2. Como liberar acesso ao repositório GitHub
+
+Depende de como você está usando o Claude Code:
+
+Se está no Claude Code CLI (terminal): O caminho mais simples é autenticar o GitHub CLI primeiro com gh auth login. O Claude Code verifica se o GitHub CLI está instalado e autenticado. Depois disso, ele pode clonar e interagir com seus repos normalmente via git. 
+Claude Code Docs
+
+Se quer usar pela interface do Claude.ai: Clique no botão "+" no canto inferior esquerdo da interface do chat, selecione "Add from GitHub" e use o navegador de arquivos para selecionar arquivos e pastas específicos. Ele vai te redirecionar para autenticar no GitHub se necessário. 
+Claude
+
+Se quer acesso via token (mais controle): Crie um Personal Access Token no GitHub (Settings → Developer settings → Tokens), dê um nome descritivo como "claude-mcp-access", defina uma expiração de 30-90 dias, e marque apenas os escopos mínimos necessários (no seu caso, provavelmente só leitura do repositório é suficiente). 
+Medium
+
+Qual abordagem faz mais sentido pro seu caso? E esse repositório com a base de dados — ele tem arquivos de dados (CSV, SQL) ou é um banco rodando em algum serviço?
+
+Estou usando o VsCode, como pe uma base estática, eu carreguei as bases em uma pasta local e vou fazer acessando essa pasta mesmo, depois na hora de mandar pro repositório eu resolvo
+
+Pensou por 1s
+
+Perfeito, isso simplifica bastante! Com os dados locais, você não precisa se preocupar com autenticação do GitHub agora.
+
+O fluxo então fica assim: abra a pasta do projeto no VS Code, rode /init para gerar o CLAUDE.md com o contexto do projeto (incluindo onde estão os dados), e depois use o Plan Mode (Shift+Tab duas vezes ou /plan) para colar seu plano de análise e deixar o Claude explorar os arquivos antes de executar.
+
+Uma dica importante: no CLAUDE.md, vale incluir o caminho da pasta com as bases e uma breve descrição dos arquivos (formato, o que cada um contém). Isso evita que o Claude precise ficar "adivinhando" a estrutura dos dados a cada interação.
+
+Manda as próximas dúvidas quando surgirem!
+
+O que eu devo responder aqui?
+
+Pensou por 1s
+
+Pela estrutura que o Claude Code criou no início, os arquivos ficam organizados assim:
+
+Scripts da pipeline → src/ (os arquivos como 03_metricas_base.py, bases.py que aparecem no relatório)
+Relatórios em markdown → outputs/reports/ (como o metricas_base.md que você está vendo)
+Dados intermediários → data/interim/ ou data/processed/ (as tabelas como metricas_listing_mes, metricas_bairro_perfil_mes, etc. provavelmente salvas em parquet)
+Figuras/gráficos → outputs/figures/
+Log de decisões da IA → ai-log/
+
+Para confirmar exatamente, abre o explorador de arquivos do VS Code na barra lateral e navega por essas pastas. Você vai ver os arquivos que ele gerou em cada etapa. O relatório que ele te mostrou no chat é o conteúdo do outputs/reports/metricas_base.md.
+
+Quer que eu te ajude a entender o conteúdo do relatório em si? Ele trouxe achados bem importantes, especialmente aquele ponto sobre a janela de observação de ~14 dias que afeta a interpretação dos dados.
+
+ficou com um monte de coisa aqui, o que eu tenho que carregar?
+
+Pensou por 1s
+
+Para o GitHub (entrega do hackathon), o que importa:
+
+Essencial subir:
+
+src/ — todos os scripts (01 a 08 + bases.py) — é o coração do projeto
+outputs/reports/ — os relatórios em markdown
+outputs/figures/ — gráficos gerados
+dashboard/ — os HTMLs com Plotly para os jurados
+CLAUDE.md e README.md — documentação
+.gitignore — controle do repositório
+
+NÃO subir:
+
+data/ — bases de dados pesadas, o .gitignore provavelmente já exclui
+.venv/ — ambiente virtual, cada pessoa cria o seu
+__pycache__/ — cache do Python, irrelevante
+.claude/ — configurações locais do Claude Code
+
+Opcional:
+
+ai-log/ — se quiser mostrar o processo de decisão para os jurados (pode ser um diferencial)
+Desafio/, Bases/, Planejamento/ — se são os materiais de briefing do hackathon, pode incluir para dar contexto
+
+Na prática, se o .gitignore que o Claude Code criou está bem feito, basta dar git add ., git commit e git push que ele já vai filtrar o que não deve subir. Confere o .gitignore antes para garantir.
